@@ -1,4 +1,5 @@
 #include "CommandLine.h"
+#include "FileTransferCLI.h"
 #include "SdStreamProtocol.h"
 #include "BlerpCheck.h"
 #include "mbedtls/base64.h"
@@ -276,6 +277,12 @@ void CommandLine::runCommand(String input) {
     Serial.println("#" + input);
 
   LinkedList<String> cmd_args = this->parseCommand(input, " ");
+
+// --- Marauder File Manager: file transfer commands ---
+if (file_transfer_obj.handleCommand(cmd_args.get(0), &cmd_args)) {
+  return;
+}
+// --- end File Manager ---
   
   //// Admin commands
   // Help
